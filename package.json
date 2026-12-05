@@ -1,0 +1,36 @@
+{
+  "name": "la-transit-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time Los Angeles public transportation aggregator (Rail, Bus, Bike Share, Scooters, Ferries, Funicular & Schedules) hosted on GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "ingest:live": "tsx pipeline/ingest-live.ts",
+    "ingest:schedules": "tsx pipeline/ingest-schedules.ts",
+    "ingest:all": "npm run ingest:schedules && npm run ingest:live",
+    "probe:feeds": "tsx pipeline/probe-feeds.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "maplibre-gl": "^5.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "adm-zip": "^0.5.16",
+    "@types/adm-zip": "^0.5.7",
+    "csv-parse": "^5.6.0",
+    "gtfs-realtime-bindings": "^1.1.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

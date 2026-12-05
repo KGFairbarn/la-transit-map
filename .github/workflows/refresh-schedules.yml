@@ -1,0 +1,55 @@
+name: Rebuild LA Transit GTFS Schedules (Nightly)
+
+on:
+  schedule:
+    # Nightly at 11:15 UTC (~3:15 AM Pacific)
+    - cron: '15 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-data-publish
+  cancel-in-progress: false
+
+jobs:
+  ingest-schedules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static GTFS schedules, route polylines, and stops
+        run: npm run ingest:schedules
+
+      - name: Run live feed snapshot with updated route metadata
+        env:
+          SWIFTLY_API_KEY: ${{ secrets.SWIFTLY_API_KEY }}
+          METROLINK_API_KEY: ${{ secrets.METROLINK_API_KEY }}
+        run: npm run ingest:live
+
+      - name: Publish complete data snapshot to orphan live-data branch
+        run: |
+          TMP_DIR=$(mktemp -d)
+          cp -r public/data/. "$TMP_DIR/"
+          cd "$TMP_DIR"
+          git init -b live-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Nightly GTFS schedules + live snapshot $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin live-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
