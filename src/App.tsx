@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Compass,
   Layers,
+  Map as MapIcon,
   Moon,
   RefreshCw,
   Search,
@@ -32,6 +33,7 @@ import {
   fetchStopsDirectory,
 } from './data/dataClient';
 import { LA_AGENCIES, MODE_META } from './shared/agencies';
+import { BASEMAPS, BASEMAP_BY_ID, type BasemapId } from './shared/basemaps';
 import type {
   LiveSnapshot,
   RouteScheduleRecord,
@@ -44,10 +46,33 @@ type SidebarTab = 'layers' | 'schedules' | 'agencies' | 'feeds';
 
 const REFRESH_INTERVAL_SEC = 7 * 60;
 
+function getInitialBasemap(): BasemapId {
+  try {
+    const saved = window.localStorage.getItem('la-transit-basemap') as BasemapId | null;
+    if (saved && BASEMAP_BY_ID[saved]) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'dark';
+}
+
 export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [basemap, setBasemap] = useState<BasemapId>(getInitialBasemap);
+  const [basemapMenuOpen, setBasemapMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => BASEMAP_BY_ID[getInitialBasemap()].uiTheme);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeTab, setActiveTab] = useState<SidebarTab>('layers');
+
+  const selectBasemap = useCallback((id: BasemapId) => {
+    setBasemap(id);
+    setTheme(BASEMAP_BY_ID[id].uiTheme);
+    setBasemapMenuOpen(false);
+    try {
+      window.localStorage.setItem('la-transit-basemap', id);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const [snapshot, setSnapshot] = useState<LiveSnapshot | null>(null);
   const [catalog, setCatalog] = useState<ScheduleCatalogIndex | null>(null);
@@ -253,7 +278,7 @@ export function App() {
     <div className={`app-shell theme-${theme}`}>
       {/* Full-bleed MapLibre GL Map */}
       <TransitMap
-        theme={theme}
+        basemap={basemap}
         enabledModes={enabledModes}
         selectedAgencies={selectedAgencies}
         showRouteLines={showRouteLines}
@@ -422,12 +447,52 @@ export function App() {
           <button
             className="icon-btn"
             onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            title="Toggle dark / light map theme"
+            title="Toggle dark / light UI panels"
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
         </div>
       </header>
+
+      {/* Floating Basemap / Background Switcher */}
+      <div className="basemap-control">
+        <button
+          className={`basemap-trigger ${basemapMenuOpen ? 'open' : ''}`}
+          onClick={() => setBasemapMenuOpen((o) => !o)}
+          title="Switch map background (OpenStreetMap, Satellite, Hybrid, Topo, Bike Map)"
+        >
+          <span
+            className="basemap-swatch-sm"
+            style={{ background: BASEMAP_BY_ID[basemap].swatch }}
+          />
+          <MapIcon size={14} />
+          <span>{BASEMAP_BY_ID[basemap].shortName}</span>
+        </button>
+
+        {basemapMenuOpen && (
+          <div className="basemap-popover">
+            <div className="basemap-popover-head">
+              <strong>Map Background</strong>
+              <span className="muted-xs">Free • No API key</span>
+            </div>
+            <div className="basemap-grid">
+              {BASEMAPS.map((b) => (
+                <button
+                  key={b.id}
+                  className={`basemap-card ${basemap === b.id ? 'active' : ''}`}
+                  onClick={() => selectBasemap(b.id)}
+                >
+                  <span className="basemap-swatch" style={{ background: b.swatch }} />
+                  <div className="basemap-card-meta">
+                    <strong>{b.name}</strong>
+                    <span>{b.description}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Collapsible Left Control Panel */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : 'collapsed'}`}>

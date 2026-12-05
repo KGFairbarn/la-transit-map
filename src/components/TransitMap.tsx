@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { AGENCY_BY_ID, LA_CENTER } from '../shared/agencies';
+import { BASEMAP_BY_ID, type BasemapId } from '../shared/basemaps';
 import type {
   LiveBikeStation,
   LiveMicromobilityVehicle,
@@ -19,7 +20,7 @@ export interface FlyToTarget {
 }
 
 interface TransitMapProps {
-  theme: 'dark' | 'light';
+  basemap: BasemapId;
   enabledModes: Record<TransitMode, boolean>;
   selectedAgencies: Set<string>;
   showRouteLines: boolean;
@@ -33,8 +34,8 @@ interface TransitMapProps {
   onSelectRoute: (agencyId: string, routeId: string) => void;
 }
 
-const STYLE_DARK = 'https://tiles.openfreemap.org/styles/dark';
-const STYLE_LIGHT = 'https://tiles.openfreemap.org/styles/positron';
+const getStyleForBasemap = (id: BasemapId) =>
+  (BASEMAP_BY_ID[id] || BASEMAP_BY_ID.dark).style;
 
 function escapeHtml(raw: string): string {
   return raw
@@ -53,7 +54,7 @@ function timeAgo(epochMs: number): string {
 }
 
 export function TransitMap({
-  theme,
+  basemap,
   enabledModes,
   selectedAgencies,
   showRouteLines,
@@ -521,7 +522,7 @@ export function TransitMap({
     if (!containerRef.current) return;
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: theme === 'dark' ? STYLE_DARK : STYLE_LIGHT,
+      style: getStyleForBasemap(basemap),
       center: LA_CENTER,
       zoom: 10.6,
       maxBounds: [
@@ -720,15 +721,15 @@ export function TransitMap({
     };
   }, []);
 
-  // Switch light/dark basemap theme dynamically
-  const prevThemeRef = useRef(theme);
+  // Switch basemap style dynamically (preserving all live transit layers)
+  const prevBasemapRef = useRef<BasemapId>(basemap);
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || prevThemeRef.current === theme) return;
-    prevThemeRef.current = theme;
+    if (!map || prevBasemapRef.current === basemap) return;
+    prevBasemapRef.current = basemap;
     styleLoadedRef.current = false;
-    map.setStyle(theme === 'dark' ? STYLE_DARK : STYLE_LIGHT);
-  }, [theme]);
+    map.setStyle(getStyleForBasemap(basemap));
+  }, [basemap]);
 
   // Sync data layers whenever filters or live data update
   useEffect(() => {
