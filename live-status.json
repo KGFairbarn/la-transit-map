@@ -1,0 +1,366 @@
+{
+  "generatedAt": "2026-12-26T18:28:48.372Z",
+  "refreshIntervalMinutes": 7,
+  "summary": {
+    "totalVehicles": 568,
+    "railVehicles": 5,
+    "busVehicles": 563,
+    "ferryVehicles": 0,
+    "bikeStations": 331,
+    "totalBikesAvailable": 1702,
+    "totalEbikesAvailable": 0,
+    "scootersAvailable": 1579,
+    "activeAlerts": 49,
+    "healthyFeeds": 14,
+    "totalFeeds": 21
+  },
+  "feedHealth": [
+    {
+      "agencyId": "amtrak-socal",
+      "agencyName": "Amtrak",
+      "mode": "rail",
+      "protocol": "amtraker",
+      "status": "ok",
+      "itemCount": 5,
+      "fetchedAt": 1798309726976,
+      "latencyMs": 145,
+      "message": "5 active Amtrak trains in Greater LA"
+    },
+    {
+      "agencyId": "big-blue-bus",
+      "agencyName": "Big Blue Bus",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 0,
+      "fetchedAt": 1798309727314,
+      "latencyMs": 460,
+      "message": "0 live vehicles, 4 alerts"
+    },
+    {
+      "agencyId": "bird-la",
+      "agencyName": "Bird LA",
+      "mode": "scooter",
+      "protocol": "gbfs",
+      "status": "ok",
+      "itemCount": 9,
+      "fetchedAt": 1798309727192,
+      "latencyMs": 329,
+      "message": "9 free-floating vehicles live"
+    },
+    {
+      "agencyId": "foothill-transit",
+      "agencyName": "Foothill",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 107,
+      "fetchedAt": 1798309727809,
+      "latencyMs": 953,
+      "message": "107 live vehicles, 22 alerts"
+    },
+    {
+      "agencyId": "ladot",
+      "agencyName": "LADOT",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 132,
+      "fetchedAt": 1798309728137,
+      "latencyMs": 1282,
+      "message": "132 live vehicles, 19 alerts"
+    },
+    {
+      "agencyId": "long-beach-bike",
+      "agencyName": "LB Bike",
+      "mode": "bike",
+      "protocol": "gbfs",
+      "status": "ok",
+      "itemCount": 176,
+      "fetchedAt": 1798309728182,
+      "latencyMs": 1320,
+      "message": "106 bike stations live"
+    },
+    {
+      "agencyId": "long-beach-transit",
+      "agencyName": "Long Beach",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 92,
+      "fetchedAt": 1798309727344,
+      "latencyMs": 487,
+      "message": "92 live vehicles, 4 alerts"
+    },
+    {
+      "agencyId": "metro-bike-share",
+      "agencyName": "Metro Bike",
+      "mode": "bike",
+      "protocol": "gbfs",
+      "status": "ok",
+      "itemCount": 225,
+      "fetchedAt": 1798309727133,
+      "latencyMs": 271,
+      "message": "225 bike stations live"
+    },
+    {
+      "agencyId": "montebello",
+      "agencyName": "Montebello",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 23,
+      "fetchedAt": 1798309727357,
+      "latencyMs": 497,
+      "message": "23 live vehicles, 0 alerts"
+    },
+    {
+      "agencyId": "norwalk-transit",
+      "agencyName": "Norwalk",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 0,
+      "fetchedAt": 1798309727799,
+      "latencyMs": 940,
+      "message": "0 live vehicles, 0 alerts"
+    },
+    {
+      "agencyId": "octa",
+      "agencyName": "OC Bus",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 172,
+      "fetchedAt": 1798309727686,
+      "latencyMs": 827,
+      "message": "172 live vehicles, 0 alerts"
+    },
+    {
+      "agencyId": "pasadena-transit",
+      "agencyName": "Pasadena",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 15,
+      "fetchedAt": 1798309727167,
+      "latencyMs": 309,
+      "message": "15 live vehicles, 0 alerts"
+    },
+    {
+      "agencyId": "santa-clarita",
+      "agencyName": "Santa Clarita",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "ok",
+      "itemCount": 22,
+      "fetchedAt": 1798309727257,
+      "latencyMs": 396,
+      "message": "22 live vehicles, 0 alerts"
+    },
+    {
+      "agencyId": "veo-la",
+      "agencyName": "Veo",
+      "mode": "scooter",
+      "protocol": "gbfs",
+      "status": "ok",
+      "itemCount": 1500,
+      "fetchedAt": 1798309728357,
+      "latencyMs": 1493,
+      "message": "1500 free-floating vehicles live"
+    },
+    {
+      "agencyId": "bird-culver",
+      "agencyName": "Bird Culver",
+      "mode": "scooter",
+      "protocol": "gbfs",
+      "status": "degraded",
+      "itemCount": 0,
+      "fetchedAt": 1798309727204,
+      "latencyMs": 341,
+      "message": "0 free-floating vehicles live"
+    },
+    {
+      "agencyId": "spin-la",
+      "agencyName": "Spin LA",
+      "mode": "scooter",
+      "protocol": "gbfs",
+      "status": "degraded",
+      "itemCount": 0,
+      "fetchedAt": 1798309727318,
+      "latencyMs": 454,
+      "message": "0 free-floating vehicles live"
+    },
+    {
+      "agencyId": "spin-sm",
+      "agencyName": "Spin SM",
+      "mode": "scooter",
+      "protocol": "gbfs",
+      "status": "degraded",
+      "itemCount": 0,
+      "fetchedAt": 1798309727334,
+      "latencyMs": 470,
+      "message": "0 free-floating vehicles live"
+    },
+    {
+      "agencyId": "culver-citybus",
+      "agencyName": "Culver City",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "needs_key",
+      "itemCount": 0,
+      "fetchedAt": 1798309726858,
+      "message": "Set repository secret SWIFTLY_API_KEY to enable live GTFS-RT vehicles"
+    },
+    {
+      "agencyId": "lametro-bus",
+      "agencyName": "Metro Bus",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "needs_key",
+      "itemCount": 0,
+      "fetchedAt": 1798309726854,
+      "message": "Set repository secret SWIFTLY_API_KEY to enable live GTFS-RT vehicles"
+    },
+    {
+      "agencyId": "lametro-rail",
+      "agencyName": "Metro Rail",
+      "mode": "rail",
+      "protocol": "gtfs-rt",
+      "status": "needs_key",
+      "itemCount": 0,
+      "fetchedAt": 1798309726831,
+      "message": "Set repository secret SWIFTLY_API_KEY to enable live GTFS-RT vehicles"
+    },
+    {
+      "agencyId": "metrolink",
+      "agencyName": "Metrolink",
+      "mode": "rail",
+      "protocol": "gtfs-rt",
+      "status": "needs_key",
+      "itemCount": 0,
+      "fetchedAt": 1798309726831,
+      "message": "Set repository secret METROLINK_API_KEY to enable live GTFS-RT vehicles"
+    },
+    {
+      "agencyId": "angels-flight",
+      "agencyName": "Angels Flight",
+      "mode": "funicular",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726865,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "lbt-aqualink",
+      "agencyName": "AquaLink",
+      "mode": "ferry",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726865,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "avta",
+      "agencyName": "AVTA",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Static schedule & rider info only (no open GTFS-RT URL configured)"
+    },
+    {
+      "agencyId": "beach-cities",
+      "agencyName": "Beach Cities",
+      "mode": "bus",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "glendale-beeline",
+      "agencyName": "Beeline",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Static schedule & rider info only (no open GTFS-RT URL configured)"
+    },
+    {
+      "agencyId": "burbankbus",
+      "agencyName": "BurbankBus",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Static schedule & rider info only (no open GTFS-RT URL configured)"
+    },
+    {
+      "agencyId": "catalina-express",
+      "agencyName": "Catalina Ferry",
+      "mode": "ferry",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726865,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "lax-flyaway",
+      "agencyName": "FlyAway",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Static schedule & rider info only (no open GTFS-RT URL configured)"
+    },
+    {
+      "agencyId": "gtrans",
+      "agencyName": "GTrans",
+      "mode": "bus",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "lime-la",
+      "agencyName": "Lime",
+      "mode": "scooter",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726865,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "metro-micro",
+      "agencyName": "Metro Micro",
+      "mode": "microtransit",
+      "protocol": "curated",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726865,
+      "message": "Curated schedule & terminal directory"
+    },
+    {
+      "agencyId": "torrance-transit",
+      "agencyName": "Torrance",
+      "mode": "bus",
+      "protocol": "gtfs-rt",
+      "status": "static_only",
+      "itemCount": 0,
+      "fetchedAt": 1798309726861,
+      "message": "Static schedule & rider info only (no open GTFS-RT URL configured)"
+    }
+  ]
+}
